@@ -1,3 +1,41 @@
 
-# Linting: check syntax, code spelling, indentation, to format the code and make it beatuiful.
+# Linting: check syntax, code spelling, indentation, to format the code and make it beautiful.
+
+
+
+name: Auto Linter
+
+on:
+  push:
+    branches: [main]
+    paths: "*.py"
+    
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1: this step will automatically clone the code of the current branch into the runner
+      - name: checkout the code
+        # using the predefined action
+        uses: actions/checkout@v7
+
+      # Step 2: Setup Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Step 3: Install Ruff
+      - name: Install Ruff
+        run: pip install ruff
+
+      # Step 4: Run linting
+      - name: Run Ruff
+        run: ruff check .
+
+      # Step 5: Check formatting
+      - name: Check formatting
+        run: ruff format --check .
+
 
