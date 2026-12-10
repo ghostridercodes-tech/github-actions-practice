@@ -20,6 +20,35 @@ jobs:
         # using the predefined action
         uses: actions/checkout@v7
 
+
+# Python Linting Workflow
+
+name: Auto Linter
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.py'
+      - 'pyproject.toml'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**.py'
+      - 'pyproject.toml'
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout repository
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
       # Step 2: Setup Python
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -30,15 +59,13 @@ jobs:
       - name: Install Ruff
         run: pip install ruff
 
-      # Step 4: Run linting
-      - name: Run Ruff
+      # Step 4: Linting
+      - name: Run Ruff Lint
         run: ruff check .
-        
-      - name: Run Ruff
-        run: ruff check . --fix
 
-      # Step 5: Check formatting
-      - name: Check formatting
+      # Step 5: Formatting check
+      - name: Run Ruff Formatter
         run: ruff format --check .
+
 
 
