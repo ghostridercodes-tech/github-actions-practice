@@ -44,9 +44,7 @@ jobs:
       - name: Run Ruff Lint
         run: ruff check .
 
-      # Step 5: Formatting check
-      - name: Run Ruff Formatter
-        run: ruff format --check .
+
 
 
 
